@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediction Result</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container result-card">
+        <h1>🎓 Prediction Result</h1>
+
+        {% if error %}
+            <div class="error-box">{{ error }}</div>
+            <a href="{{ url_for('index') }}" class="back-link">Go Back</a>
+        {% else %}
+            <div class="badge {{ 'pass' if result == 'Pass' else 'fail' }}">
+                {{ '✅ PASS' if result == 'Pass' else '❌ FAIL' }}
+            </div>
+            <p class="confidence">Model confidence: <strong>{{ confidence }}%</strong></p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {{ pass_probability }}%;"></div>
+            </div>
+            <p class="confidence">Probability of passing: <strong>{{ pass_probability }}%</strong></p>
+
+            <table class="summary-table">
+                {% for key, value in inputs.items() %}
+                <tr>
+                    <th>{{ key }}</th>
+                    <td>{{ value }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            <a href="{{ url_for('index') }}" class="back-link">Predict Another Student</a>
+        {% endif %}
+    </div>
+</body>
+</html>
